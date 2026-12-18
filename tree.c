@@ -486,8 +486,11 @@ int main(int argc, char **argv)
 	    if ((arg = long_arg(argv, i, &j, &n, "--infofile")) != NULL) {
 	      flag.showinfo = true;
 	      inf = new_infofile(arg, false);
-	      if (inf != NULL) push_infostack(inf);
-	      else {
+	      if (inf != NULL) {
+		free(inf->path);
+		inf->path = scopy(".");
+		push_infostack(inf);
+	      } else {
 		fprintf(stderr,"tree: Could not load infofile\n");
 		exit(EXIT_FAILURE);
 	      }
